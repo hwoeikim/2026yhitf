@@ -172,8 +172,8 @@
 @media (prefers-reduced-motion:reduce){#yh-jk .yx-jhero.rv .yx-in{opacity:1;--rise:0px}}
 #yh-jk .yx-jhero .yx-in img{display:block;width:auto;height:100%;min-height:0;border-radius:14px;object-fit:cover;transform:none;box-shadow:0 30px 60px -20px rgba(0,20,60,.45)}
 #yh-jk .yx-jhero .yx-in figcaption{position:absolute;left:0;right:0;top:100%;margin-top:10px;white-space:nowrap;font-size:13px;font-weight:700;color:rgba(255,255,255,.9);text-shadow:0 1px 8px rgba(0,30,80,.35)}
-#yh-jk .yx-jhero .yx-md{left:19.5%;top:11%;height:54%}#yh-jk .yx-jhero .yx-md figcaption{text-align:right}
-#yh-jk .yx-jhero .yx-sl{left:2%;top:52%;height:36%;z-index:1}
+#yh-jk .yx-jhero .yx-md{left:var(--mdl,19.5%);top:var(--mdt,11%);height:var(--mdh,54%)}#yh-jk .yx-jhero .yx-md figcaption{text-align:right}
+#yh-jk .yx-jhero .yx-sl{left:var(--sll,2%);top:var(--slt,52%);height:var(--slh,36%);z-index:1}
 @media (max-width:720px){#yh-jk .yx-jhero img{height:auto;aspect-ratio:4/5;min-height:0;object-position:50% 30%}
  #yh-jk .yx-jhero .yx-ov{position:relative;inset:auto;width:auto;margin:-22% 20px 0;display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:end}
  #yh-jk .yx-jhero .yx-in{position:relative;left:auto;top:auto;width:auto;height:auto;transform:translateY(var(--rise))}#yh-jk .yx-jhero .yx-in img{width:100%;height:auto}#yh-jk .yx-jhero .yx-in figcaption{position:static}#yh-jk .yx-jhero .yx-md figcaption{text-align:left}#yh-jk .yx-jhero .yx-in figcaption{color:var(--jk-mute);text-shadow:none}}
@@ -481,8 +481,8 @@ addEventListener('scroll',on,{passive:true});})();
   <figure class="yx-jhero" aria-label="완주 기념 자켓 착용 컷">
    <div class="yx-clip"><picture><source media="(max-width:720px)" srcset="https://cdn.jsdelivr.net/gh/hwoeikim/2026yhitf@762eb0f37b4421ff19b885608651f498d636e923/medal/v2/jk_hero_m.webp" width="1080" height="1350"><img src="https://cdn.jsdelivr.net/gh/hwoeikim/2026yhitf@762eb0f37b4421ff19b885608651f498d636e923/medal/v2/jk_hero.webp" alt="파란 하늘 아래 완주 기념 자켓을 입고 걷는 남성, 왼쪽 가슴에 YHITF 로고" width="2400" height="1350" loading="lazy"></picture></div>
    <div class="yx-ov">
-    <figure class="yx-in yx-md"><img src="https://cdn.jsdelivr.net/gh/hwoeikim/2026yhitf@762eb0f37b4421ff19b885608651f498d636e923/medal/v2/jk_in_model.webp" alt="완주 기념 자켓을 입은 여성 모델, 왼쪽 가슴에 YHITF 로고" width="720" height="872" loading="lazy"><figcaption>착용 컷</figcaption></figure>
-    <figure class="yx-in yx-sl"><img src="https://cdn.jsdelivr.net/gh/hwoeikim/2026yhitf@762eb0f37b4421ff19b885608651f498d636e923/medal/v2/jk_in_sleeve.webp" alt="자켓 소매 끝 엄지 구멍과 스티치 디테일" width="560" height="615" loading="lazy"><figcaption>소매 디테일</figcaption></figure>
+    <figure class="yx-in yx-md"><img src="https://cdn.jsdelivr.net/gh/hwoeikim/2026yhitf@762eb0f37b4421ff19b885608651f498d636e923/medal/v2/jk_in_model.webp" alt="완주 기념 자켓을 입은 여성 모델, 왼쪽 가슴에 YHITF 로고" width="720" height="872" loading="lazy"></figure>
+    <figure class="yx-in yx-sl"><img src="https://cdn.jsdelivr.net/gh/hwoeikim/2026yhitf@762eb0f37b4421ff19b885608651f498d636e923/medal/v2/jk_in_sleeve.webp" alt="자켓 소매 끝 엄지 구멍과 스티치 디테일" width="560" height="615" loading="lazy"></figure>
    </div>
   </figure>
   <div class="yx-size">
@@ -496,6 +496,7 @@ addEventListener('scroll',on,{passive:true});})();
 (function(){var J=document.getElementById('yh-jk'),tabs=[].slice.call(J.querySelectorAll('[role="tab"]'));
 function pick(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on})}
 tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b)});b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];pick(n);n.focus()}})});})();
+(function(){var F=document.querySelector('#yh-jk .yx-jhero');if(!F)return;var I=F.querySelector('.yx-clip img'),K=['--mdl','--mdt','--mdh','--sll','--slt','--slh'];function lay(){var W=F.clientWidth,H=I?I.offsetHeight:0;if(innerWidth<=720||!H){K.forEach(function(k){F.style.removeProperty(k)});return}var ow=Math.min(1240,W-40),ol=(W-ow)/2,iw=Math.max(W,H*16/9),fx=(W-iw)*.62+.525*iw,gap=Math.min(120,Math.max(60,W*.055));var R=fx-gap-ol,mw=.54*H*720/872,sw=.36*H*560/615,dx=.175*ow,G=dx+mw,k=1,gl=.195*ow-dx,ml=Math.max(24,W*.04)-ol;if(gl+G>R){gl=R-G;if(gl<ml){k=Math.max(.5,(R-ml)/G);gl=ml}}var v={'--mdl':gl+dx*k,'--mdt':H*(.495-.385*k),'--mdh':.54*H*k,'--sll':gl,'--slt':H*(.495+.025*k),'--slh':.36*H*k};K.forEach(function(n){F.style.setProperty(n,v[n].toFixed(1)+'px')})}var t=0;function q(){if(!t)t=requestAnimationFrame(function(){t=0;lay()})}addEventListener('resize',q);if(I&&!I.complete)I.addEventListener('load',q);lay();})();
 (function(){var F=document.querySelector('#yh-jk .yx-jhero');if(!F)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var t=0;function upd(){t=0;var r=F.getBoundingClientRect(),vh=innerHeight,vw=document.documentElement.clientWidth;
