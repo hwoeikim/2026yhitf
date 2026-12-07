@@ -41,6 +41,11 @@
       var big=[].filter.call(document.querySelectorAll('[id^="w2"]'),function(e){return e.offsetHeight>1000;})[0];
       if(big){ var bar=document.createElement('div'); bar.className='yhc-bar'; bar.innerHTML=T.bar+'<a href="'+NOTICE+'">'+T.n+'</a>'; big.parentNode.insertBefore(bar,big); }
     }
+    var so=document.getElementById('yh-soldout');
+    if(so && !so.getAttribute('data-yhc')){ so.setAttribute('data-yhc','1'); var sa=so.querySelector('.a'),sb=so.querySelector('.b'),sc=so.querySelector('.c');
+      if(sa) sa.textContent=EN?'Registration is closed for all categories':'전 종목 접수가 마감되었습니다';
+      if(sb) sb.textContent=EN?'Thank you for your overwhelming interest':'많은 관심과 성원에 감사드립니다';
+      if(sc){ sc.textContent=EN?'View Notice':'마감 안내 보기'; sc.setAttribute('href',NOTICE); } }
     relabel();
   }
   if(document.readyState!=='loading') page(); else document.addEventListener('DOMContentLoaded',page);
