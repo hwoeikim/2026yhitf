@@ -1,0 +1,49 @@
+<script>
+/* YHITF 2026-12-07 전 종목 선착순 마감 — 신청서·결제·DB 로직은 건드리지 않고 화면만 막음 (되돌릴 때 이 블록만 지우면 됨) */
+(function(){
+  var EN=/^en\./.test(location.hostname);
+  var T=EN?{h:'Registration Closed',b:'Registration for all categories has closed on a first-come, first-served basis.<br>Thank you for your overwhelming interest.',n:'View Notice',c:'My Registration',x:'Close',bar:'Registration for all categories is now closed.'}
+          :{h:'참가신청 마감',b:'전 종목 선착순 마감되었습니다.<br>많은 관심과 성원에 감사드립니다.',n:'마감 안내 공지 보기',c:'참가 신청 확인',x:'닫기',bar:'참가신청은 전 종목 선착순 마감되었습니다.'};
+  var NOTICE=EN?'/notice/?bmode=view&idx=176818807':'/notice/?bmode=view&idx=176818779';
+  var CSS='.yhc-box{max-width:640px;margin:40px auto;padding:44px 32px;border-radius:20px;background:#fff;border:2px solid #002ACF;text-align:center;font-family:inherit;box-sizing:border-box}'
+   +'.yhc-box h2{margin:0 0 14px;font-size:28px;font-weight:800;color:#002ACF;letter-spacing:-.03em}'
+   +'.yhc-box p{margin:0 0 26px;font-size:17px;line-height:1.6;color:#333}'
+   +'.yhc-box a{display:block;margin:10px auto 0;max-width:360px;padding:15px 0;border-radius:40px;font-size:16px;font-weight:700;text-decoration:none}'
+   +'.yhc-box a.p{background:#002ACF;color:#fff}.yhc-box a.s{background:#F2F3F8;color:#002ACF}'
+   +'.yhc-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}'
+   +'.yhc-ov .yhc-box{margin:0;width:100%;border:0}.yhc-ov .yhc-x{margin-top:16px;background:none;border:0;color:#666;font-size:15px;cursor:pointer}'
+   +'.yhc-bar{background:#002ACF;color:#fff;text-align:center;padding:14px 16px;font-size:16px;font-weight:700}.yhc-bar a{color:#fff;text-decoration:underline;margin-left:8px}';
+  function css(){ if(document.getElementById('yhc-css')) return; var s=document.createElement('style'); s.id='yhc-css'; s.textContent=CSS; document.head.appendChild(s); }
+  function box(){ var d=document.createElement('div'); d.className='yhc-box'; d.innerHTML='<h2>'+T.h+'</h2><p>'+T.b+'</p><a class="p" href="'+NOTICE+'">'+T.n+'</a><a class="s" href="/my-entry">'+T.c+'</a>'; return d; }
+  function overlay(){ css(); if(document.querySelector('.yhc-ov')) return; var o=document.createElement('div'); o.className='yhc-ov'; var b=box(); var x=document.createElement('button'); x.className='yhc-x'; x.type='button'; x.textContent=T.x; x.onclick=function(){o.remove();}; b.appendChild(x); o.appendChild(b); o.addEventListener('click',function(e){ if(e.target===o) o.remove(); }); document.body.appendChild(o); }
+  /* 참가신청 링크·버튼: 누르면 마감 안내 */
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href*="/registration"]'); if(!a) return; e.preventDefault(); e.stopPropagation(); overlay(); },true);
+  function fix(t){
+    if(EN) return t.replace(/Register for (.+?)(\s*→|$)/,'$1 Closed$2').replace(/REGISTER NOW|Register Now|Register now|REGISTER|Register/,'Closed');
+    return t.replace(/(바로\s?)?참가\s?신청(하기)?/,'접수 마감');
+  }
+  function relabel(){
+    var as=document.querySelectorAll('a[href*="/registration"]');
+    for(var i=0;i<as.length;i++){ var w=document.createTreeWalker(as[i],NodeFilter.SHOW_TEXT,null); var n; while((n=w.nextNode())){ var v=fix(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v; } }
+  }
+  function page(){
+    css(); var p=location.pathname;
+    if(/^\/registration\/?$/.test(p) && !document.querySelector('.yhc-box')){
+      var sel=document.querySelector('select[name="participant_course"]'); var w=sel&&sel.closest('[id^="w2"]');
+      if(w){ w.style.display='none'; w.parentNode.insertBefore(box(),w); }
+      [].forEach.call(document.querySelectorAll('[id^="w2"]'),function(e){ if(e.offsetHeight<600 && /접속량이 많을|heavy traffic|high traffic/i.test(e.innerText||'')) e.style.display='none'; });
+    }
+    if(/^\/login/.test(p) && /registration/.test(decodeURIComponent(location.search)) && !document.querySelector('.yhc-box')){
+      var pw=document.querySelector('input[type="password"]'); var lw=pw&&pw.closest('[id^="w2"]');
+      if(lw) lw.parentNode.insertBefore(box(),lw);
+    }
+    if(/^\/entry-guide/.test(p) && !document.querySelector('.yhc-bar')){
+      var big=[].filter.call(document.querySelectorAll('[id^="w2"]'),function(e){return e.offsetHeight>1000;})[0];
+      if(big){ var bar=document.createElement('div'); bar.className='yhc-bar'; bar.innerHTML=T.bar+'<a href="'+NOTICE+'">'+T.n+'</a>'; big.parentNode.insertBefore(bar,big); }
+    }
+    relabel();
+  }
+  if(document.readyState!=='loading') page(); else document.addEventListener('DOMContentLoaded',page);
+  setInterval(page,800);
+})();
+</script>
