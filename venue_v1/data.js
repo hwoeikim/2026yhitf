@@ -18,5 +18,15 @@ window.YV_DATA = {
     { n: 12, ko: '탈의실(남)', en: "Men's Changing Room", c: [[127.213368, 37.553383]] },
     { n: 13, ko: '탈의실(여)', en: "Women's Changing Room", c: [[127.213475, 37.553458]] },
     { n: 14, ko: '식사 및 휴게공간', en: 'Dining & Rest Area', c: [[127.21401, 37.552756]] }
+  ],
+  /* 주차장 (12/9 협회 공지 요청 문구 그대로). 경정공원 P1·P6·P8 위치는 공원 안내도를 경정장 수면에 맞춰 읽은 값(오차 수십 m).
+     c가 없으면 지도 핀 없이 목록에만 나오고 link로 지도 검색을 연다 */
+  parking: [
+    { id: 'P1', ko: '미사경정공원 P1', en: 'Misa Regatta Park P1', c: [127.206954, 37.559178], d_ko: '유료', d_en: 'Paid' },
+    { id: 'P6', ko: '미사경정공원 P6', en: 'Misa Regatta Park P6', c: [127.198699, 37.568825], d_ko: '유료', d_en: 'Paid' },
+    { id: 'P8', ko: '미사경정공원 P8', en: 'Misa Regatta Park P8', c: [127.201378, 37.564089], d_ko: '유료', d_en: 'Paid' },
+    { id: 'H', ko: '하남종합운동장 주차장', en: 'Hanam Sports Complex Parking', c: [127.194916, 37.566613], d_ko: '도보 약 38분 / 버스 40분 이상 / 택시 약 4분 (유료)', d_en: 'About 38 min on foot / 40+ min by bus / about 4 min by taxi (paid)' },
+    { id: 'U', ko: '유니온파크 공용주차장', en: 'Union Park Public Parking', c: [127.220704, 37.546427], d_ko: '도보 약 33분 / 택시 약 7분 (유료)', d_en: 'About 33 min on foot / about 7 min by taxi (paid)' },
+    { id: 'S', ko: '미사강변 스카이폴리스 지식산업센터', en: 'Misa Riverside Skypolis', addr: '하남시 미사강변한강로 135', link: 'https://map.naver.com/p/search/%EB%AF%B8%EC%82%AC%EA%B0%95%EB%B3%80%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%ED%8F%B4%EB%A6%AC%EC%8A%A4', d_ko: '도보 약 45분 / 버스 약 40분 / 택시 약 2분 (이용 시간 및 할인 조건에 따라 상이)', d_en: 'About 45 min on foot / about 40 min by bus / about 2 min by taxi (rates vary by time and discounts)' }
   ]
 };

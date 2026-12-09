@@ -9,8 +9,10 @@
   var PAL = { bg: '#F5F7F6', green: '#D9F0E1', wood: '#CDEAD7', water: '#CFE3F4', bld: '#E4E7EB', road: '#FFFFFF', cas: '#E2E5E9', label: '#7A808A', halo: '#FFFFFF' };
 
   var T = {
-    ko: { title: '행사장 배치도', sub: '하남 미사경정공원', north: '북쪽 위로', banner: '현수막 방향', note: '※ 현장 상황에 따라 배치가 일부 변경될 수 있습니다.', tip: '번호를 누르면 지도에서 위치를 보여 드려요.' },
-    en: { title: 'Event Venue Map', sub: 'Misa Regatta Park, Hanam', north: 'North up', banner: 'Banner view', note: '※ The layout may change slightly depending on on-site conditions.', tip: 'Tap a number to see it on the map.' }
+    ko: { title: '행사장 배치도', sub: '하남 미사경정공원', north: '북쪽 위로', banner: '현수막 방향', note: '※ 현장 상황에 따라 배치가 일부 변경될 수 있습니다.', tip: '번호를 누르면 지도에서 위치를 보여 드려요.', mV: '행사장 시설', mP: '주차장', venue: '행사장', map: '지도에서 보기',
+      pnote: '※ 미사경정공원 내 주차장은 유료로 운영됩니다. 행사 당일 주차 혼잡이 예상되므로 원활한 행사 운영을 위해 가급적 대중교통 이용을 권장합니다.<br>※ 주차장 위치는 공원 안내도를 지도에 맞춘 것으로 실제와 조금 다를 수 있습니다.' },
+    en: { title: 'Event Venue Map', sub: 'Misa Regatta Park, Hanam', north: 'North up', banner: 'Banner view', note: '※ The layout may change slightly depending on on-site conditions.', tip: 'Tap a number to see it on the map.', mV: 'Venue', mP: 'Parking', venue: 'Event venue', map: 'Open map',
+      pnote: '※ Parking lots inside Misa Regatta Park are paid. Heavy congestion is expected on event days, so please use public transportation where possible.<br>※ Parking locations are approximate.' }
   };
 
   var CSS =
@@ -36,6 +38,16 @@
     '.yv-root .yv-list li small{display:block;font-size:12px;font-weight:700;color:var(--orange);letter-spacing:0;margin-top:2px}' +
     '.yv-root .yv-note{margin:18px 0 0;font-size:14px;font-weight:600;color:#7b808a;line-height:1.6}' +
     '.yv-root .maplibregl-ctrl-attrib{font-size:10px}' +
+    '.yv-root .yv-mode{display:flex;gap:6px;background:#f1f3f7;border-radius:999px;padding:5px}' +
+    '.yv-root .yv-mode button{border:0;background:none;font:inherit;cursor:pointer;padding:11px 22px;border-radius:999px;font-size:16px;font-weight:800;color:#7b808a;line-height:1.2}' +
+    '.yv-root .yv-mode button.on{background:var(--blue);color:#fff}' +
+    '.yv-root .yv-pk{min-width:32px;height:30px;padding:0 7px;border-radius:8px;background:#fff;color:var(--blue);border:2.5px solid var(--blue);box-shadow:0 2px 6px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap}' +
+    '.yv-root .yv-pk.on{background:var(--orange);border-color:var(--orange);color:#fff;transform:scale(1.15)}' +
+    '.yv-root .yv-vn{background:var(--orange);color:#fff;font-size:13px;font-weight:900;padding:7px 12px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25);white-space:nowrap}' +
+    '.yv-root .yv-list.pk{grid-template-columns:1fr}.yv-root .yv-list.pk li i{border-radius:8px;background:#fff;color:var(--blue);border:2px solid var(--blue);width:auto;min-width:34px;padding:0 6px}' +
+    '.yv-root .yv-list.pk li.on i{background:var(--orange);border-color:var(--orange);color:#fff}' +
+    '.yv-root .yv-list.pk li small{color:#4a4f58;font-size:13px}.yv-root .yv-list.pk li a{color:var(--blue);font-weight:800;margin-left:6px}' +
+    '.yv-root [hidden]{display:none!important}' +
     '@media (max-width:760px){' +
     '.yv-root h2.yv-t{font-size:36px}.yv-root .yv-sub{font-size:15px}' +
     '.yv-root .yv-map{height:440px;border-radius:14px;margin-top:16px}' +
@@ -95,14 +107,18 @@
     var lang = root.getAttribute('data-lang') === 'en' ? 'en' : 'ko', tt = T[lang], D = window.YV_DATA;
     var other = lang === 'en' ? 'ko' : 'en';
     root.innerHTML =
-      '<div class="yv-top"><h2 class="yv-t">' + tt.title + '</h2><div class="yv-sub">' + tt.sub + '</div></div>' +
+      '<div class="yv-top"><div><h2 class="yv-t">' + tt.title + '</h2><div class="yv-sub" style="margin-top:10px">' + tt.sub + '</div></div>' + (D.parking ? '<div class="yv-mode"><button type="button" data-m="v" class="on">' + tt.mV + '</button><button type="button" data-m="p">' + tt.mP + '</button></div>' : '') + '</div>' +
       '<div class="yv-map"><div class="yv-mapc"></div><div class="yv-rot"><button type="button" data-b="1" class="on">' + tt.banner + '</button><button type="button" data-b="0">' + tt.north + '</button></div><div class="yv-pop"></div></div>' +
       '<ul class="yv-list">' + D.items.map(function (it) {
         return '<li data-n="' + it.n + '"><i>' + it.n + '</i><span><b>' + esc(it[lang]) + '</b><small>' + esc(it[other]).toUpperCase() + '</small></span></li>';
       }).join('') + '</ul>' +
-      '<p class="yv-note">' + tt.tip + '<br>' + tt.note + '</p>';
+      (D.parking ? '<ul class="yv-list pk" hidden>' + D.parking.map(function (q) {
+        return '<li data-p="' + q.id + '"><i>' + (q.id.length < 3 && /^P/.test(q.id) ? q.id : 'P') + '</i><span><b>' + esc(q[lang]) + '</b><small>' + esc(q['d_' + lang]) + (q.addr && lang === 'ko' ? ' · ' + esc(q.addr) : '') + (q.link ? '<a href="' + q.link + '" target="_blank" rel="noopener">' + tt.map + ' ↗</a>' : '') + '</small></span></li>';
+      }).join('') + '</ul>' : '') +
+      '<p class="yv-note yv-nv">' + tt.tip + '<br>' + tt.note + '</p>' +
+      (D.parking ? '<p class="yv-note yv-np" hidden>' + tt.pnote + '</p>' : '');
     var $ = function (s) { return root.querySelector(s); }, $$ = function (s) { return [].slice.call(root.querySelectorAll(s)); };
-    var map, pins = [], pop = $('.yv-pop'), cur = 0;
+    var map, pins = [], pks = [], vmk = null, pop = $('.yv-pop'), cur = 0, mode = 'v', pcur = '';
 
     function select(n, fly) {
       cur = n;
@@ -122,7 +138,41 @@
       pop.textContent = it.n + '. ' + it[lang]; pop.style.left = pt.x + 'px'; pop.style.top = pt.y + 'px'; pop.style.display = 'block';
     }
 
-    $$('.yv-list li').forEach(function (li) { li.addEventListener('click', function () { var n = +li.getAttribute('data-n'); select(cur === n ? 0 : n, cur !== n); if (window.innerWidth <= 760 && cur) $('.yv-map').scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
+    function selP(id, fly) {
+      pcur = id;
+      pks.forEach(function (p) { p.el.classList.toggle('on', p.id === id); });
+      $$('.yv-list.pk li').forEach(function (li) { li.classList.toggle('on', li.getAttribute('data-p') === id); });
+      var q = (D.parking || []).filter(function (x) { return x.id === id; })[0];
+      if (q && q.c && fly && map) map.easeTo({ center: q.c, zoom: Math.max(map.getZoom(), 16) });
+      placeP();
+    }
+    function placeP() {
+      var q = (D.parking || []).filter(function (x) { return x.id === pcur; })[0];
+      if (mode !== 'p' || !q || !q.c || !map) { if (mode === 'p') pop.style.display = 'none'; return; }
+      var pt = map.project(q.c); pop.textContent = q[lang]; pop.style.left = pt.x + 'px'; pop.style.top = pt.y + 'px'; pop.style.display = 'block';
+    }
+    function fitP() {
+      var b = new maplibregl.LngLatBounds(); D.parking.forEach(function (q) { if (q.c) b.extend(q.c); }); b.extend(D.items[0].c[0]);
+      map.fitBounds(b, { padding: { top: 70, bottom: 50, left: 50, right: 70 }, bearing: 0, maxZoom: 16 });
+    }
+    function setMode(m) {
+      mode = m; cur = 0; pcur = ''; pop.style.display = 'none';
+      $$('.yv-mode button').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-m') === m); });
+      $('.yv-list:not(.pk)').hidden = m === 'p'; var pl = $('.yv-list.pk'); if (pl) pl.hidden = m !== 'p';
+      $('.yv-nv').hidden = m === 'p'; var np = $('.yv-np'); if (np) np.hidden = m !== 'p';
+      $('.yv-rot').hidden = m === 'p';
+      pins.forEach(function (p) { p.el.style.display = m === 'p' ? 'none' : ''; p.el.classList.remove('on'); });
+      pks.forEach(function (p) { p.el.style.display = m === 'p' ? '' : 'none'; p.el.classList.remove('on'); });
+      if (vmk) vmk.getElement().style.display = m === 'p' ? '' : 'none';
+      $$('.yv-list li').forEach(function (li) { li.classList.remove('on'); });
+      if (!map) return;
+      if (m === 'p') fitP();
+      else { $$('.yv-rot button').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-b') === '1'); }); fitV(); }
+    }
+    var fitV = function () {};
+    $$('.yv-mode button').forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-m')); }); });
+    $$('.yv-list.pk li').forEach(function (li) { li.addEventListener('click', function (ev) { if (ev.target.tagName === 'A') return; var id = li.getAttribute('data-p'); selP(pcur === id ? '' : id, pcur !== id); }); });
+    $$('.yv-list:not(.pk) li').forEach(function (li) { li.addEventListener('click', function () { var n = +li.getAttribute('data-n'); select(cur === n ? 0 : n, cur !== n); if (window.innerWidth <= 760 && cur) $('.yv-map').scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
     $$('.yv-rot button').forEach(function (b) {
       b.addEventListener('click', function () {
         $$('.yv-rot button').forEach(function (x) { x.classList.toggle('on', x === b); });
@@ -145,10 +195,19 @@
               pins.push({ n: it.n, el: e, mk: new maplibregl.Marker({ element: e }).setLngLat(c).addTo(map) });
             });
           });
-          map.fitBounds(b, { padding: { top: 70, bottom: 40, left: 40, right: 60 }, bearing: D.view.bearing, maxZoom: 18, duration: 0 });
+          fitV = function (dur) { map.fitBounds(b, { padding: { top: 70, bottom: 40, left: 40, right: 60 }, bearing: D.view.bearing, maxZoom: 18, duration: dur === 0 ? 0 : 800 }); };
+          fitV(0);
+          (D.parking || []).forEach(function (q) {
+            if (!q.c) return;
+            var e = document.createElement('div'); e.className = 'yv-pk'; e.textContent = /^P\d$/.test(q.id) ? q.id : 'P'; e.title = q[lang]; e.style.display = 'none';
+            e.addEventListener('click', function (ev) { ev.stopPropagation(); selP(pcur === q.id ? '' : q.id, false); });
+            pks.push({ id: q.id, el: e, mk: new maplibregl.Marker({ element: e }).setLngLat(q.c).addTo(map) });
+          });
+          if (D.parking) { var ve = document.createElement('div'); ve.className = 'yv-vn'; ve.textContent = tt.venue; ve.style.display = 'none'; vmk = new maplibregl.Marker({ element: ve }).setLngLat(D.items[0].c[0]).addTo(map); }
+          if (root.getAttribute('data-start') === 'parking') setMode('p');
         });
-        map.on('move', place);
-        map.on('click', function () { select(0); });
+        map.on('move', function () { if (mode === 'p') placeP(); else place(); });
+        map.on('click', function () { if (mode === 'p') selP(''); else select(0); });
       });
     });
   }
