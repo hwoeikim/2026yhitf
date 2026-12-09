@@ -182,7 +182,7 @@
 
     loadML(function () {
       getStyle().then(function (st) {
-        map = root.__map = new maplibregl.Map({ container: $('.yv-mapc'), style: paint(st, lang), center: D.view.center, zoom: D.view.zoom, bearing: D.view.bearing, minZoom: 14, maxZoom: 19.5, attributionControl: { compact: true }, cooperativeGestures: window.innerWidth <= 760 });
+        map = root.__map = new maplibregl.Map({ container: $('.yv-mapc'), style: paint(st, lang), center: D.view.center, zoom: D.view.zoom, bearing: D.view.bearing, minZoom: 11, maxZoom: 19.5, attributionControl: { compact: true }, cooperativeGestures: window.innerWidth <= 760 });
         map.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'top-right');
         map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true }), 'top-right');
         map.on('load', function () {
