@@ -9,9 +9,9 @@
   var PAL = { bg: '#F5F7F6', green: '#D9F0E1', wood: '#CDEAD7', water: '#CFE3F4', bld: '#E4E7EB', road: '#FFFFFF', cas: '#E2E5E9', label: '#7A808A', halo: '#FFFFFF' };
 
   var T = {
-    ko: { title: '행사장 배치도', sub: '하남 미사경정공원', north: '북쪽 위로', banner: '현수막 방향', note: '※ 현장 상황에 따라 배치가 일부 변경될 수 있습니다.', tip: '번호를 누르면 지도에서 위치를 보여 드려요.', mV: '행사장 시설', mP: '주차장', venue: '행사장', map: '지도에서 보기',
+    ko: { title: '행사장 배치도', sub: '하남 미사경정공원', north: '북쪽 위로', banner: '현수막 방향', note: '※ 현장 상황에 따라 배치가 일부 변경될 수 있습니다.', tip: '항목을 누르면 지도에서 위치를 보여 드려요.', mV: '행사장 시설', mP: '주차장', venue: '행사장', map: '지도에서 보기',
       pnote: '※ 미사경정공원 내 주차장은 유료로 운영됩니다. 행사 당일 주차 혼잡이 예상되므로 원활한 행사 운영을 위해 가급적 대중교통 이용을 권장합니다.<br>※ 주차장 위치는 공원 안내도를 지도에 맞춘 것으로 실제와 조금 다를 수 있습니다.' },
-    en: { title: 'Event Venue Map', sub: 'Misa Regatta Park, Hanam', north: 'North up', banner: 'Banner view', note: '※ The layout may change slightly depending on on-site conditions.', tip: 'Tap a number to see it on the map.', mV: 'Venue', mP: 'Parking', venue: 'Event venue', map: 'Open map',
+    en: { title: 'Event Venue Map', sub: 'Misa Regatta Park, Hanam', north: 'North up', banner: 'Banner view', note: '※ The layout may change slightly depending on on-site conditions.', tip: 'Tap an item to see it on the map.', mV: 'Venue', mP: 'Parking', venue: 'Event venue', map: 'Open map',
       pnote: '※ Parking lots inside Misa Regatta Park are paid. Heavy congestion is expected on event days, so please use public transportation where possible.<br>※ Parking locations are approximate.' }
   };
 
@@ -123,7 +123,7 @@
     function select(n, fly) {
       cur = n;
       pins.forEach(function (p) { p.el.classList.toggle('on', p.n === n); });
-      $$('.yv-list li').forEach(function (li) { li.classList.toggle('on', +li.getAttribute('data-n') === n); });
+      $$('.yv-list li').forEach(function (li) { li.classList.toggle('on', li.getAttribute('data-n') === String(n)); });
       var it = D.items.filter(function (x) { return x.n === n; })[0];
       if (!it || !map) { pop.style.display = 'none'; return; }
       if (fly) {
@@ -172,7 +172,7 @@
     var fitV = function () {};
     $$('.yv-mode button').forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-m')); }); });
     $$('.yv-list.pk li').forEach(function (li) { li.addEventListener('click', function (ev) { if (ev.target.tagName === 'A') return; var id = li.getAttribute('data-p'); selP(pcur === id ? '' : id, pcur !== id); }); });
-    $$('.yv-list:not(.pk) li').forEach(function (li) { li.addEventListener('click', function () { var n = +li.getAttribute('data-n'); select(cur === n ? 0 : n, cur !== n); if (window.innerWidth <= 760 && cur) $('.yv-map').scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
+    $$('.yv-list:not(.pk) li').forEach(function (li) { li.addEventListener('click', function () { var n = li.getAttribute('data-n'); select(cur === n ? 0 : n, cur !== n); if (window.innerWidth <= 760 && cur) $('.yv-map').scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
     $$('.yv-rot button').forEach(function (b) {
       b.addEventListener('click', function () {
         $$('.yv-rot button').forEach(function (x) { x.classList.toggle('on', x === b); });
