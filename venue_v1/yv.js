@@ -199,7 +199,7 @@
           fitV(0);
           (D.parking || []).forEach(function (q) {
             if (!q.c) return;
-            var e = document.createElement('div'); e.className = 'yv-pk'; e.textContent = /^P\d$/.test(q.id) ? q.id : 'P'; e.title = q[lang]; e.style.display = 'none';
+            var e = document.createElement('div'); e.className = 'yv-pk'; e.textContent = /^P\d$/.test(q.id) ? q.id : 'P ' + (q['s_' + lang] || ''); e.title = q[lang]; e.style.display = 'none';
             e.addEventListener('click', function (ev) { ev.stopPropagation(); selP(pcur === q.id ? '' : q.id, false); });
             pks.push({ id: q.id, el: e, mk: new maplibregl.Marker({ element: e }).setLngLat(q.c).addTo(map) });
           });
