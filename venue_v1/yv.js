@@ -153,7 +153,7 @@
     }
     function fitP() {
       var b = new maplibregl.LngLatBounds(); D.parking.forEach(function (q) { if (q.c) b.extend(q.c); }); b.extend(D.items[0].c[0]);
-      map.fitBounds(b, { padding: { top: 70, bottom: 50, left: 50, right: 70 }, bearing: 0, maxZoom: 16 });
+      map.resize(); map.fitBounds(b, { padding: { top: 60, bottom: 40, left: 40, right: 70 }, bearing: 0, maxZoom: 16, duration: 600 });
     }
     function setMode(m) {
       mode = m; cur = 0; pcur = ''; pop.style.display = 'none';
@@ -182,7 +182,7 @@
 
     loadML(function () {
       getStyle().then(function (st) {
-        map = new maplibregl.Map({ container: $('.yv-mapc'), style: paint(st, lang), center: D.view.center, zoom: D.view.zoom, bearing: D.view.bearing, minZoom: 14, maxZoom: 19.5, attributionControl: { compact: true }, cooperativeGestures: window.innerWidth <= 760 });
+        map = root.__map = new maplibregl.Map({ container: $('.yv-mapc'), style: paint(st, lang), center: D.view.center, zoom: D.view.zoom, bearing: D.view.bearing, minZoom: 14, maxZoom: 19.5, attributionControl: { compact: true }, cooperativeGestures: window.innerWidth <= 760 });
         map.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'top-right');
         map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true }), 'top-right');
         map.on('load', function () {
