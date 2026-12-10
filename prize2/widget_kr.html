@@ -1,0 +1,70 @@
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&display=swap">
+<style>
+#yh-pz{--ink:#0a0a0b;--sub:#6b6f76;--blue:#002ACF;--orange:#FF6D07;background:#f4f3ef;padding:clamp(96px,14vw,200px) 0;font-family:Pretendard,"Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:var(--ink);letter-spacing:-.02em;word-break:keep-all}
+#yh-pz *{box-sizing:border-box;margin:0;padding:0}
+#yh-pz .w{max-width:1296px;margin:0 auto;padding:0 24px}
+#yh-pz .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+#yh-pz h3{font-size:clamp(28px,3vw,36px);font-weight:800;line-height:1.35;letter-spacing:-.03em}
+#yh-pz .tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#e6e4de}
+#yh-pz .tabs button{appearance:none;border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:700;color:var(--sub);background:transparent;padding:12px 22px;border-radius:999px;transition:background .2s,color .2s;white-space:nowrap}
+#yh-pz .tabs button b{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:75%;font-weight:800;font-size:16px;margin-right:6px;letter-spacing:0}
+#yh-pz .tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+#yh-pz .meta{margin-top:18px;font-size:16px;font-weight:600;color:var(--sub)}
+#yh-pz .meta em{font-style:normal;color:var(--ink);font-weight:800}
+#yh-pz .grid{display:grid;gap:56px 24px;margin-top:48px;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));transition:opacity .25s}
+#yh-pz .grid.fade{opacity:0}
+#yh-pz .sil{position:relative;aspect-ratio:4/5;background:#e6e4de;overflow:hidden;container-type:inline-size;display:flex;align-items:center;justify-content:center}
+#yh-pz .sil i{position:absolute;inset:-10%;filter:blur(28px);opacity:.9}
+#yh-pz .sil .n{position:relative;font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:62%;font-weight:800;line-height:.84;font-size:72cqi;letter-spacing:-.02em}
+#yh-pz .sil .n.wide{font-size:46cqi}
+#yh-pz .sil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#yh-pz .sil .bd{position:absolute;left:16px;top:16px;font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:62%;font-weight:800;font-size:44px;line-height:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+#yh-pz .cap{margin-top:20px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+#yh-pz .cap span{font-size:15px;font-weight:800;color:var(--orange)}
+#yh-pz .cap b{font-size:22px;font-weight:700}
+#yh-pz .note{margin-top:56px;font-size:14px;color:var(--sub);line-height:1.7}
+@media (max-width:760px){
+ #yh-pz .hd{display:block}
+ #yh-pz .tabs{margin-top:24px;display:flex;width:100%}
+ #yh-pz .tabs button{flex:1;padding:12px 8px;font-size:14px}
+ #yh-pz .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px;margin-top:32px}
+ #yh-pz .cap{margin-top:12px;gap:6px}
+ #yh-pz .cap span{font-size:13px}
+ #yh-pz .cap b{font-size:16px}
+ #yh-pz .sil .bd{font-size:30px;left:10px;top:10px}
+}
+</style>
+<section id="yh-pz" aria-label="경품 추첨">
+ <div class="w">
+  <div class="hd">
+   <h3>토요일, 일요일<br>날마다 경품 추첨.</h3>
+   <div class="tabs" role="tablist">
+    <button role="tab" data-d="sat"><b>12.12</b>토요일</button>
+    <button role="tab" data-d="sun"><b>12.13</b>일요일</button>
+   </div>
+  </div>
+  <p class="meta"></p>
+  <div class="grid"></div>
+  <p class="note">*전 종목 참가자 대상입니다. 추첨 시 본인이 현장에 계셔야 하며, 부재 시 당첨이 취소됩니다. 경품 구성은 변경될 수 있습니다.</p>
+ </div>
+</section>
+<script>
+(function(){
+var IMG='https://cdn.jsdelivr.net/gh/hwoeikim/2026yhitf@c61a8d4681646a7ad1776a5e6ba39e77c71e8335/prize2/';
+var G={b:'radial-gradient(40% 36% at 50% 50%,rgba(0,42,207,.20),transparent 70%)',o:'radial-gradient(36% 40% at 50% 50%,rgba(255,109,7,.26),transparent 70%)',s:'radial-gradient(40% 36% at 50% 50%,rgba(90,110,140,.20),transparent 70%)'};
+var D={
+ sat:{meta:'<em>12.12 (토) 13:00</em> 시상식 및 경품추첨 · 전 종목 참가자 대상',items:[
+  {r:'1',l:'1등',n:'공기청정기',g:'b'},{r:'2',l:'2등',n:'정수기',g:'s'},{r:'3',l:'3등',n:'비타팜 PS 브레인케어',g:'o'},{r:'4–5',l:'4~5등',n:'KEEN 신발',img:'keen_shoe'}]},
+ sun:{meta:'<em>12.13 (일) 14:45</em> 캠핑카 경품추첨 · 전 종목 참가자 대상',items:[
+  {r:'1',l:'1등',n:'기아 PV5 캠핑카',g:'b'},{r:'2',l:'2등',n:'1인용 소파',g:'o'},{r:'3–5',l:'3~5등',n:'KEEN 신발',img:'keen_shoe'}]}};
+var root=document.getElementById('yh-pz'),grid=root.querySelector('.grid'),meta=root.querySelector('.meta'),btns=root.querySelectorAll('.tabs button');
+function card(x){var m=innerWidth<=760?'_m':'';var s=x.img?'<img src="'+IMG+x.img+m+'.webp" alt="'+x.n+'" loading="lazy"><span class="bd">'+x.r+'</span>':'<i style="background:'+G[x.g]+'"></i><span class="n'+(x.r.length>1?' wide':'')+'">'+x.r+'</span>';
+ return '<div class="p"><div class="sil">'+s+'</div><p class="cap"><span>'+x.l+'</span><b>'+x.n+'</b></p></div>'}
+function show(d,anim){btns.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-d')===d)});
+ var go=function(){var v=D[d];meta.innerHTML=v.meta;grid.style.setProperty('--c',v.items.length);grid.innerHTML=v.items.map(card).join('');grid.classList.remove('fade')};
+ if(anim){grid.classList.add('fade');setTimeout(go,220)}else go()}
+btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-d'),true)})});
+var k=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+show(k>='2026-12-13'?'sun':'sat',false);
+})();
+</script>
