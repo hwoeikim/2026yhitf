@@ -15,20 +15,20 @@
       title: '대회코스', dist: '거리', gain: '누적 상승', limit: '제한시간', cp: 'CP', course: '코스', road: '평지', roadU: '로드', ea: '개소', ws: '급수대',
       gpx: ' GPX 다운로드', more: '코스 자세히 보기', start: 'START', cutoff: '컷오프', peak: '최고점',
       C: {
-        5: { n: '5KM RUNNING', s: '12.12 토 10:00 · 미사경정공원 조정호수 일대', lim: '제한 없음', tab: 'RUN' },
-        10: { n: '10KM RUNNING', s: '12.12 토 · 12.13 일 10:00 · 미사경정공원 왕복', lim: '2:00', tab: 'RUN' },
-        15: { n: '15KM TRAIL RUN', s: '12.12 토 10:00 · 검단산 일대', lim: '4:30', note: '중도 컷오프 없음', cpl: [['CP', 4.96], ['CP', 12.33]], tab: 'TRAIL' },   // 11/27 최종 코스: 제한시간 4:30, CP 위치 변경
-        28: { n: '28KM TRAIL RUN', s: '12.13 일 08:00 · 위례둘레길 · 남한산성 일대', lim: '7:30', note: '컷오프 CP2 4:30 · CP3 6:30', cuts: { CP2: '4:30', CP3: '6:30' }, cpl: [['CP1', 4.8], ['CP2', 14.5], ['CP3', 24]], tab: 'TRAIL' }
+        5: { n: '5KM RUNNING', s: '12.12 토 10:30 · 미사경정공원 조정호수 일대', lim: '제한 없음', tab: 'RUN' },
+        10: { n: '10KM RUNNING', s: '12.12 토 10:15 · 12.13 일 10:00 · 미사경정공원 왕복', lim: '2:00', tab: 'RUN' },
+        15: { n: '15KM TRAIL RUN', s: '12.12 토 10:00 · 검단산 일대', lim: '4:40', note: '중도 컷오프 없음 · 최종 14:40', cpl: [['CP', 4.96], ['CP', 12.33]], tab: 'TRAIL' },   // 11/27 최종 코스: 제한시간 4:30, CP 위치 변경
+        28: { n: '28KM TRAIL RUN', s: '12.13 일 08:00 · 위례둘레길 · 남한산성 일대', lim: '7:40', note: '컷오프 CP2 4:40 · CP3 6:40 · 최종 15:40', cuts: { CP2: '4:40', CP3: '6:40' }, cpl: [['CP1', 4.8], ['CP2', 14.5], ['CP3', 24]], tab: 'TRAIL' }
       }
     },
     en: {
       title: 'Course', dist: 'Distance', gain: 'Elevation gain', limit: 'Time limit', cp: 'CP', course: 'Course', road: 'Flat', roadU: 'road', ea: '', ws: 'Water',
       gpx: ' GPX download', more: 'View course details', start: 'START', cutoff: 'cut-off', peak: 'Highest',
       C: {
-        5: { n: '5KM RUNNING', s: 'DEC 12 SAT 10:00 · Misa Regatta Park', lim: 'No limit', tab: 'RUN' },
-        10: { n: '10KM RUNNING', s: 'DEC 12 SAT · DEC 13 SUN 10:00 · Misa Regatta Park (out & back)', lim: '2:00', tab: 'RUN' },
-        15: { n: '15KM TRAIL RUN', s: 'DEC 12 SAT 10:00 · Geomdansan', lim: '4:30', note: 'No mid-race cut-off', cpl: [['CP', 4.96], ['CP', 12.33]], tab: 'TRAIL' },
-        28: { n: '28KM TRAIL RUN', s: 'DEC 13 SUN 08:00 · Wirye Trail · Namhansanseong', lim: '7:30', note: 'Cut-offs CP2 4:30 · CP3 6:30', cuts: { CP2: '4:30', CP3: '6:30' }, cpl: [['CP1', 4.8], ['CP2', 14.5], ['CP3', 24]], tab: 'TRAIL' }
+        5: { n: '5KM RUNNING', s: 'DEC 12 SAT 10:30 · Misa Regatta Park', lim: 'No limit', tab: 'RUN' },
+        10: { n: '10KM RUNNING', s: 'DEC 12 SAT 10:15 · DEC 13 SUN 10:00 · Misa Regatta Park (out & back)', lim: '2:00', tab: 'RUN' },
+        15: { n: '15KM TRAIL RUN', s: 'DEC 12 SAT 10:00 · Geomdansan', lim: '4:40', note: 'No mid-race cut-off · final 14:40', cpl: [['CP', 4.96], ['CP', 12.33]], tab: 'TRAIL' },
+        28: { n: '28KM TRAIL RUN', s: 'DEC 13 SUN 08:00 · Wirye Trail · Namhansanseong', lim: '7:40', note: 'Cut-offs CP2 4:40 · CP3 6:40 · final 15:40', cuts: { CP2: '4:40', CP3: '6:40' }, cpl: [['CP1', 4.8], ['CP2', 14.5], ['CP3', 24]], tab: 'TRAIL' }
       }
     }
   };
