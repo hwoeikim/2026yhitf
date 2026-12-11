@@ -8,11 +8,11 @@ var T={
  ko:{aria:'경품 추첨',h:'토요일, 일요일<br>날마다 경품 추첨.',tab:{sat:'<b>12.12</b>토요일',sun:'<b>12.13</b>일요일'},
   note:['- 전 종목 참가자 대상입니다.','- 추첨 시 본인이 현장에 계셔야 하며(신분증 확인, 대리 수령 불가), 당첨자 부재 시 재추첨합니다.','- 위 이미지는 연출된 이미지로 경품 구성은 변경될 수 있습니다.'],
   D:{sat:{meta:'<em>12.12 (토) 13:00</em> 시상식 및 경품추첨',items:[{r:'1',l:'1등',n:'공기청정기',g:'b'},{r:'2',l:'2등',n:'정수기',g:'s'},{r:'3',l:'3등',n:'비타팜 PS 브레인케어',g:'o'},{r:'4–5',l:'4~5등',n:'KEEN 신발',img:'keen_shoe'}]},
-     sun:{meta:'<em>12.13 (일) 14:45</em> 캠핑카 경품추첨',items:[{r:'1',l:'1등',n:'기아 PV5 캠핑카',g:'b'},{r:'2',l:'2등',n:'1인용 소파',g:'o'},{r:'3–5',l:'3~5등',n:'KEEN 신발',img:'keen_shoe'}]}}},
+     sun:{meta:'<em>12.13 (일) 14:00</em> 시상식 및 캠핑카 경품추첨',items:[{r:'1',l:'1등',n:'기아 PV5 캠핑카',g:'b'},{r:'2',l:'2등',n:'1인용 소파',g:'o'},{r:'3–5',l:'3~5등',n:'KEEN 신발',img:'keen_shoe'}]}}},
  en:{aria:'Prize draw',h:'Saturday and Sunday,<br>prize draws every day.',tab:{sat:'<b>12.12</b>SAT',sun:'<b>12.13</b>SUN'},
   note:['- Open to participants of all categories.','- Winners must be present at the draw (ID check; no proxy collection). If a winner is absent, the prize is redrawn.','- Images are for illustration only, and prizes may change.'],
   D:{sat:{meta:'<em>Sat, Dec 12 · 13:00</em> Awards ceremony &amp; prize draw',items:[{r:'1',l:'1st',n:'Air purifier',g:'b'},{r:'2',l:'2nd',n:'Water purifier',g:'s'},{r:'3',l:'3rd',n:'Vitapharm PS Brain Care',g:'o'},{r:'4–5',l:'4th–5th',n:'KEEN shoes',img:'keen_shoe'}]},
-     sun:{meta:'<em>Sun, Dec 13 · 14:45</em> Camping car prize draw',items:[{r:'1',l:'1st',n:'Kia PV5 camping car',g:'b'},{r:'2',l:'2nd',n:'Single-seat sofa',g:'o'},{r:'3–5',l:'3rd–5th',n:'KEEN shoes',img:'keen_shoe'}]}}}};
+     sun:{meta:'<em>Sun, Dec 13 · 14:00</em> Awards ceremony &amp; camping car prize draw',items:[{r:'1',l:'1st',n:'Kia PV5 camping car',g:'b'},{r:'2',l:'2nd',n:'Single-seat sofa',g:'o'},{r:'3–5',l:'3rd–5th',n:'KEEN shoes',img:'keen_shoe'}]}}}};
 if(!document.getElementById('yh-pz-css')){var st=document.createElement('style');st.id='yh-pz-css';st.textContent=CSS;document.head.appendChild(st);
  var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&display=swap';document.head.appendChild(lk)}
 document.querySelectorAll('.yh-pz-mount:not([data-done])').forEach(function(m){m.setAttribute('data-done','1');
